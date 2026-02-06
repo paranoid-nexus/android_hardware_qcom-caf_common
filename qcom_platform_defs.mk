@@ -22,7 +22,8 @@ UM_PLATFORMS := \
     $(UM_5_10_FAMILY) \
     $(UM_5_15_FAMILY) \
     $(UM_6_1_FAMILY) \
-    $(UM_6_6_FAMILY)
+    $(UM_6_6_FAMILY) \
+    $(UM_6_12_FAMILY)
 
 LEGACY_UM_PLATFORMS := \
     $(UM_3_18_FAMILY) \
@@ -42,7 +43,8 @@ QSSI_SUPPORTED_PLATFORMS := \
     $(UM_5_10_FAMILY) \
     $(UM_5_15_FAMILY) \
     $(UM_6_1_FAMILY) \
-    $(UM_6_6_FAMILY)
+    $(UM_6_6_FAMILY) \
+    $(UM_6_12_FAMILY)
 
 ifneq ($(filter $(UM_3_18_HAL_FAMILY),$(TARGET_BOARD_PLATFORM)),)
     TARGET_KERNEL_VERSION ?= 3.18
@@ -84,6 +86,9 @@ else ifneq ($(filter $(UM_6_6_FAMILY),$(TARGET_BOARD_PLATFORM)),)
     else
         QCOM_HARDWARE_VARIANT := sm8750
     endif
+else ifneq ($(filter $(UM_6_12_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+    TARGET_KERNEL_VERSION ?= 6.12
+    QCOM_HARDWARE_VARIANT := sm8850
 else
     QCOM_HARDWARE_VARIANT := $(TARGET_BOARD_PLATFORM)
 endif
